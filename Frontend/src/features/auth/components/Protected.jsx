@@ -1,0 +1,22 @@
+// import React, { Children } from 'react'
+import { Navigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
+
+const Protected = ({children}) => {
+
+    const {loading, user} = useAuth()
+
+    if(loading){
+        return <main><h1 
+        className='h-screen bg-black text-3xl text-white flex justify-center items-center'
+        >Loading.....</h1></main>
+    }
+    
+    if(!user) {
+        return <Navigate to={"/login"} />
+    }
+
+    return children
+}
+
+export default Protected
